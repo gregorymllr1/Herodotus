@@ -14,7 +14,9 @@ def neo4j_driver():
 
 @pytest.fixture(autouse=False)
 def clean_db(neo4j_driver):
-    """Wipe all nodes and relationships before each test that requests this fixture."""
+    """Wipe all nodes and relationships before and after each test for clean isolation."""
     with neo4j_driver.session() as session:
         session.run("MATCH (n) DETACH DELETE n")
     yield
+    with neo4j_driver.session() as session:
+        session.run("MATCH (n) DETACH DELETE n")

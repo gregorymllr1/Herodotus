@@ -1,4 +1,17 @@
+# Environment files
 .env
+.env.*
+!.env.example
+
+# Python
 __pycache__/
 *.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Test and tooling
 .pytest_cache/
+*.log
